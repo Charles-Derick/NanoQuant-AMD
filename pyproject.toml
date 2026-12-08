@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nanoquant-amd"
+version = "0.1.0a0"
+description = "Independent native HIP and ROCm research implementation of Samsung NanoQuant"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "licenses/*"]
+dependencies = ["torch>=2.6,<3", "numpy", "packaging"]
+
+[project.optional-dependencies]
+qwen = ["transformers==4.51.3"]
+evaluation = ["pyarrow==22.0.0"]
+
+[project.scripts]
+nanoquant-amd = "nanoquant_amd.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
